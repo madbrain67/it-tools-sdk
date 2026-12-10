@@ -2,7 +2,20 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent [SemVer](https://semver.org/lang/fr/).
 
-## [1.0.0] - non publiee
+## [1.1.0] - 2026-12-10
+
+### Ajoute
+
+- QR codes : champs de contenu des types vCard (prenom, nom, mobile, fax, fonction, adresse...), WhatsApp, SMS et telephone (`fields` en PHP, options typees en Node) ; types `event` et `whatsapp`.
+- Codes-barres 2D et lineaires : `barcode()` et `barcodeTypes()` (PHP et Node).
+- Specification `openapi/external.json` regeneree (62 routes, erreurs communes documentees).
+
+### Modifie
+
+- `baseUri` / `baseUrl` : une URL de base portant un chemin (ex. `/v1`) est refusee par une exception au lieu d'etre ignoree.
+- Bundle Symfony : le depot `path` `../php` est retire de `composer.json` (sans effet chez l'utilisateur final).
+
+## [1.0.0]
 
 Premiere version, alignee sur l'API IT-Tools 5.2.0.
 

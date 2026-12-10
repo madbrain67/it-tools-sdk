@@ -157,3 +157,22 @@ test('qrcode : seuls les champs fournis sont envoyes', async () => {
 
   assert.deepEqual(JSON.parse(fetch.calls[0].body), { content: 'https://x.test', format: 'png', size: 200 });
 });
+
+test('qrcode : champs de contenu vCard et WhatsApp', async () => {
+  const fetch = fakeFetch();
+  await make(fetch).qrCode.generate('', { type: 'vcard', vcardFirstName: 'Jean', vcardMobile: '+33612345678' });
+
+  assert.deepEqual(JSON.parse(fetch.calls[0].body), { content: '', type: 'vcard', vcardFirstName: 'Jean', vcardMobile: '+33612345678' });
+});
+
+test('qrcode : routes code-barres', async () => {
+  const fetch = fakeFetch();
+  const client = make(fetch);
+  await client.qrCode.barcode('DATAMATRIX', 'ABC', { scale: 4 });
+  await client.qrCode.barcodeTypes();
+
+  assert.equal(fetch.calls[0].url, 'https://a.test/api/v1/tools/qrcode/barcode');
+  assert.deepEqual(JSON.parse(fetch.calls[0].body), { symbology: 'DATAMATRIX', content: 'ABC', scale: 4 });
+  assert.equal(fetch.calls[1].url, 'https://a.test/api/v1/tools/qrcode/barcode/types');
+  assert.equal(fetch.calls[1].method, 'GET');
+});

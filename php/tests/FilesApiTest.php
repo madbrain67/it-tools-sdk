@@ -199,4 +199,31 @@ final class FilesApiTest extends TestCase
 
         self::assertSame(['content' => 'https://x.test', 'format' => 'png', 'size' => 200], $this->transport->lastJson());
     }
+
+    public function testQrCodeGenerateSendsContentFields(): void
+    {
+        $this->client->qrCode()->generate('', type: 'vcard', fields: ['vcardFirstName' => 'Jean', 'vcardMobile' => '+33612345678']);
+
+        self::assertSame(
+            ['vcardFirstName' => 'Jean', 'vcardMobile' => '+33612345678', 'content' => '', 'type' => 'vcard'],
+            $this->transport->lastJson(),
+        );
+    }
+
+    public function testQrCodeGenerateRejectsUnknownContentField(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->client->qrCode()->generate('', type: 'vcard', fields: ['vcardNmae' => 'Jean']);
+    }
+
+    public function testBarcodeRoutes(): void
+    {
+        $this->client->qrCode()->barcode('DATAMATRIX', 'ABC', scale: 4);
+        self::assertSame('https://a.test/api/v1/tools/qrcode/barcode', $this->transport->last()->url);
+        self::assertSame(['symbology' => 'DATAMATRIX', 'content' => 'ABC', 'scale' => 4], $this->transport->lastJson());
+
+        $this->client->qrCode()->barcodeTypes();
+        self::assertSame('https://a.test/api/v1/tools/qrcode/barcode/types', $this->transport->last()->url);
+        self::assertSame('GET', $this->transport->last()->method);
+    }
 }

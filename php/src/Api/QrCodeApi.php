@@ -13,6 +13,29 @@ final class QrCodeApi extends AbstractApi
 {
     private const BASE = '/api/v1/tools/qrcode';
 
+    /** Champs de contenu acceptes par `generate()` selon le type de QR code. */
+    private const CONTENT_FIELDS = [
+        'whatsappPhone',
+        'whatsappMessage',
+        'phone',
+        'smsPhone',
+        'smsMessage',
+        'vcardFirstName',
+        'vcardLastName',
+        'vcardName',
+        'vcardPhone',
+        'vcardMobile',
+        'vcardFax',
+        'vcardEmail',
+        'vcardUrl',
+        'vcardOrg',
+        'vcardJobTitle',
+        'vcardStreet',
+        'vcardCity',
+        'vcardPostalCode',
+        'vcardCountry',
+    ];
+
     /**
      * @return array<array-key, mixed> logos predefinis disponibles
      */
@@ -25,8 +48,15 @@ final class QrCodeApi extends AbstractApi
      * Les champs `$honeypot`, `$formElapsedMs` et `$altchaPayload` ne concernent que la creation
      * anonyme d'un QR code de type `url` ; ils sont inutiles avec des cles API.
      *
-     * @param string|null $type   url (defaut), text, email, phone, sms, wifi, vcard ou geo
-     * @param string|null $format svg (defaut) ou png
+     * Pour les types sans contenu libre (vcard, whatsapp, sms, phone...), `$content` peut rester vide et les
+     * valeurs se passent dans `$fields` : `whatsappPhone`, `whatsappMessage`, `phone`, `smsPhone`, `smsMessage`,
+     * `vcardFirstName`, `vcardLastName`, `vcardName`, `vcardPhone`, `vcardMobile`, `vcardFax`, `vcardEmail`,
+     * `vcardUrl`, `vcardOrg`, `vcardJobTitle`, `vcardStreet`, `vcardCity`, `vcardPostalCode`, `vcardCountry`.
+     * Une cle inconnue leve une `\InvalidArgumentException` (evite une faute de frappe silencieuse).
+     *
+     * @param string|null           $type   url (defaut), text, email, phone, sms, wifi, vcard, geo, event ou whatsapp
+     * @param string|null           $format svg (defaut) ou png
+     * @param array<string, string> $fields champs de contenu propres au type
      *
      * @return array<array-key, mixed> le QR code est un data URI base64
      */
@@ -38,8 +68,14 @@ final class QrCodeApi extends AbstractApi
         ?string $honeypot = null,
         ?int $formElapsedMs = null,
         ?string $altchaPayload = null,
+        array $fields = [],
     ): array {
-        return $this->client->requestJson('POST', self::BASE . '/generate', self::clean([
+        $unknown = array_diff(array_keys($fields), self::CONTENT_FIELDS);
+        if ([] !== $unknown) {
+            throw new \InvalidArgumentException('Champ de QR code inconnu : ' . implode(', ', array_map('strval', $unknown)) . '.');
+        }
+
+        return $this->client->requestJson('POST', self::BASE . '/generate', self::clean($fields + [
             'content' => $content,
             'type' => $type,
             'format' => $format,
@@ -47,6 +83,34 @@ final class QrCodeApi extends AbstractApi
             'honeypot' => $honeypot,
             'formElapsedMs' => $formElapsedMs,
             'altchaPayload' => $altchaPayload,
+        ]));
+    }
+
+    /**
+     * @return array<array-key, mixed> types de codes-barres (code, libelle, famille 2d ou linear, contenu attendu)
+     */
+    public function barcodeTypes(): array
+    {
+        return $this->client->requestJson('GET', self::BASE . '/barcode/types');
+    }
+
+    /**
+     * Code-barres 2D (DATAMATRIX, PDF417, AZTEC) ou lineaire (C128, C39, C93, EAN13, EAN8, UPCA, I25, CODABAR).
+     *
+     * @param string|null $format svg (defaut) ou png
+     * @param int|null    $scale  taille d'un module en pixels (1 a 20)
+     *
+     * @return array<array-key, mixed> `dataUri` : le code-barres en data URI base64
+     */
+    public function barcode(string $symbology, string $content, ?string $format = null, ?int $scale = null, ?string $foreground = null, ?string $background = null): array
+    {
+        return $this->client->requestJson('POST', self::BASE . '/barcode', self::clean([
+            'symbology' => $symbology,
+            'content' => $content,
+            'format' => $format,
+            'scale' => $scale,
+            'foreground' => $foreground,
+            'background' => $background,
         ]));
     }
 

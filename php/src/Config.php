@@ -19,7 +19,7 @@ final class Config
     /**
      * @param string      $apiKey     cle publique (pk_...)
      * @param string|null $apiSecret  cle privee (sk_...), a envoyer telle qu'affichee ; omise en mode navigateur
-     * @param string      $baseUri    racine de l'API, sans chemin
+     * @param string      $baseUri    racine de l'API, sans chemin (un chemin leve une InvalidArgumentException)
      * @param float       $timeout    delai maximal d'une requete, en secondes
      * @param bool        $verifyPeer verification du certificat TLS (a desactiver uniquement en developpement local)
      */
@@ -38,6 +38,13 @@ final class Config
         $parts = parse_url(trim($baseUri));
         if (false === $parts || !\in_array($parts['scheme'] ?? '', ['http', 'https'], true) || '' === ($parts['host'] ?? '')) {
             throw new InvalidArgumentException(sprintf('URL de base invalide : "%s".', $baseUri));
+        }
+
+        // Les chemins de l'API sont ajoutes par le SDK : un chemin dans la base (ex. "/v1") produirait
+        // des 404 deconcertants ; il est refuse plutot qu'ignore en silence.
+        $path = $parts['path'] ?? '';
+        if ('' !== $path && '/' !== $path) {
+            throw new InvalidArgumentException(sprintf('L\'URL de base ne doit pas contenir de chemin ("%s") : indiquez uniquement la racine de l\'API, par exemple "%s".', $path, self::DEFAULT_BASE_URI));
         }
 
         if ($timeout <= 0) {

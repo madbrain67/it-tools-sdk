@@ -23,9 +23,15 @@ use Plateformweb\ItTools\Transport\HttpResponse;
 
 final class ConfigAndClientTest extends TestCase
 {
+    public function testConfigRejectsABaseUriWithAPath(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new Config('pk_a', null, 'https://it-tools.localhost/v1');
+    }
+
     public function testConfigNormalizesBaseUriAndSecret(): void
     {
-        $config = new Config('pk_a', '  ', 'https://api.example.com:8443/ignored/path?x=1');
+        $config = new Config('pk_a', '  ', 'https://api.example.com:8443/?x=1');
 
         self::assertSame('https://api.example.com:8443', $config->baseUri);
         self::assertNull($config->apiSecret);

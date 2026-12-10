@@ -15,7 +15,7 @@ import {
 } from '../dist/index.js';
 import { bytes, fakeFetch, json } from './helpers.mjs';
 
-const make = (fetch, extra = {}) => new ItTools({ apiKey: 'pk_a', apiSecret: 'sk_b', baseUrl: 'https://a.test/ignored/path', fetch, ...extra });
+const make = (fetch, extra = {}) => new ItTools({ apiKey: 'pk_a', apiSecret: 'sk_b', baseUrl: 'https://a.test', fetch, ...extra });
 
 test('refuse une configuration invalide', () => {
   assert.throws(() => new ItTools({ apiKey: '  ' }), ItToolsError);
@@ -137,4 +137,8 @@ test('une reponse sans download_url est signalee clairement', async () => {
   const file = await make(fakeFetch(json({ info: 'x' }))).cerfa.generate('x', {});
   assert.equal(file.hasDownload, false);
   assert.throws(() => file.downloadUrl, ItToolsError);
+});
+
+test('une URL de base avec un chemin est refusee', () => {
+  assert.throws(() => new ItTools({ apiKey: 'pk_a', baseUrl: 'https://a.test/v1' }), /chemin/);
 });

@@ -28,13 +28,6 @@
             "Plateformweb\\ItToolsBundle\\Tests\\": "tests/"
         }
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../php",
-            "options": {"symlink": false, "versions": {"plateformweb/it-tools-php": "1.0.0"}}
-        }
-    ],
     "config": {
         "sort-packages": true
     },

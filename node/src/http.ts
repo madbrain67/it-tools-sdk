@@ -2,7 +2,7 @@ import { ApiError, ItToolsError, TransportError } from './errors.js';
 import { resolveFile, type FileInput } from './files.js';
 
 export const DEFAULT_BASE_URL = 'https://it-tools.plateformweb.com';
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 export interface ItToolsOptions {
   /** Cle publique (pk_...). */
@@ -53,6 +53,10 @@ export class HttpClient {
     }
     if (url.protocol !== 'https:' && url.protocol !== 'http:') {
       throw new ItToolsError(`URL de base invalide : "${options.baseUrl}".`);
+    }
+
+    if (url.pathname !== '/') {
+      throw new ItToolsError(`L'URL de base ne doit pas contenir de chemin ("${url.pathname}") : indiquez uniquement la racine de l'API.`);
     }
 
     const timeoutMs = options.timeoutMs ?? 30_000;

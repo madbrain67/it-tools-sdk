@@ -22,7 +22,7 @@ final class BundleTest extends TestCase
 {
     public function testConfigurationWiresAnAutowirableClient(): void
     {
-        $kernel = new TestKernel(['api_key' => 'pk_a', 'api_secret' => 'sk_b', 'base_uri' => 'https://a.test/ignored', 'timeout' => 5, 'verify_peer' => false]);
+        $kernel = new TestKernel(['api_key' => 'pk_a', 'api_secret' => 'sk_b', 'base_uri' => 'https://a.test', 'timeout' => 5, 'verify_peer' => false]);
         $kernel->boot();
 
         try {
