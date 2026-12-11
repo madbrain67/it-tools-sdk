@@ -216,6 +216,14 @@ final class FilesApiTest extends TestCase
         $this->client->qrCode()->generate('', type: 'vcard', fields: ['vcardNmae' => 'Jean']);
     }
 
+    public function testGeocodeSendsQueryString(): void
+    {
+        $this->client->qrCode()->geocode('8 bd du port amiens', limit: 3);
+
+        self::assertSame('GET', $this->transport->last()->method);
+        self::assertSame('https://a.test/api/v1/tools/qrcode/geocode?q=8%20bd%20du%20port%20amiens&limit=3', $this->transport->last()->url);
+    }
+
     public function testBarcodeRoutes(): void
     {
         $this->client->qrCode()->barcode('DATAMATRIX', 'ABC', scale: 4);

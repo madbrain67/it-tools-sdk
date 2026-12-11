@@ -46,6 +46,11 @@ export class QrCodeApi {
     return this.http.json('POST', '/api/v1/tools/qrcode/generate', { json: clean({ content, ...options }) });
   }
 
+  /** Recherche d'adresse francaise (Base Adresse Nationale, ODbL 1.0) : `results` liste `label`, `latitude`, `longitude`, `city`, `postcode`, `type`. */
+  geocode(query: string, options: { limit?: number } = {}): Promise<Record<string, unknown>> {
+    return this.http.json('GET', '/api/v1/tools/qrcode/geocode', { query: { q: query, ...options } });
+  }
+
   /** Types de codes-barres disponibles (code, libelle, famille 2d ou linear, contenu attendu). */
   barcodeTypes(): Promise<unknown> {
     return this.http.json('GET', '/api/v1/tools/qrcode/barcode/types');

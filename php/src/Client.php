@@ -21,7 +21,7 @@ use Plateformweb\ItTools\Transport\TransportInterface;
 
 final class Client
 {
-    public const VERSION = '1.1.0';
+    public const VERSION = '1.2.0';
 
     private readonly TransportInterface $transport;
 

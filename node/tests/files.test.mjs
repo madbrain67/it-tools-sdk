@@ -165,6 +165,14 @@ test('qrcode : champs de contenu vCard et WhatsApp', async () => {
   assert.deepEqual(JSON.parse(fetch.calls[0].body), { content: '', type: 'vcard', vcardFirstName: 'Jean', vcardMobile: '+33612345678' });
 });
 
+test('qrcode : geocode envoie la recherche en query string', async () => {
+  const fetch = fakeFetch();
+  await make(fetch).qrCode.geocode('8 bd du port amiens', { limit: 3 });
+
+  assert.equal(fetch.calls[0].method, 'GET');
+  assert.equal(fetch.calls[0].url, 'https://a.test/api/v1/tools/qrcode/geocode?q=8+bd+du+port+amiens&limit=3');
+});
+
 test('qrcode : routes code-barres', async () => {
   const fetch = fakeFetch();
   const client = make(fetch);

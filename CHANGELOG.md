@@ -2,6 +2,16 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [1.2.0] - 2026-12-11
+
+### Ajoute
+
+- QR codes : `geocode()` (recherche d'adresse francaise pour un QR code de type lieu, compte requis).
+
+### Modifie
+
+- `barcode()` : la generation de codes-barres exige un compte (cle API) cote serveur ; la documentation d'`openapi/external.json` en tient compte apres regeneration.
+
 ## [1.1.0] - 2026-12-10
 
 ### Ajoute

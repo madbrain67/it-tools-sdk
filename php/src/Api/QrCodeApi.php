@@ -87,6 +87,19 @@ final class QrCodeApi extends AbstractApi
     }
 
     /**
+     * Recherche d'adresse francaise (Base Adresse Nationale, licence ODbL 1.0) pour un QR code de type lieu.
+     *
+     * @param string $query adresse libre, 3 a 200 caracteres
+     * @param int|null $limit 1 a 10 resultats (5 par defaut)
+     *
+     * @return array<array-key, mixed> `results` : liste de `label`, `latitude`, `longitude`, `city`, `postcode`, `type`
+     */
+    public function geocode(string $query, ?int $limit = null): array
+    {
+        return $this->client->requestJson('GET', self::BASE . '/geocode', null, ['q' => $query, 'limit' => $limit]);
+    }
+
+    /**
      * @return array<array-key, mixed> types de codes-barres (code, libelle, famille 2d ou linear, contenu attendu)
      */
     public function barcodeTypes(): array
