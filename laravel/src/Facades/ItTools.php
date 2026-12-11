@@ -6,6 +6,7 @@ namespace Plateformweb\ItToolsLaravel\Facades;
 
 use Illuminate\Support\Facades\Facade;
 use Plateformweb\ItTools\Api\BookletApi;
+use Plateformweb\ItTools\Api\EventApi;
 use Plateformweb\ItTools\Api\CerfaApi;
 use Plateformweb\ItTools\Api\DevToolsApi;
 use Plateformweb\ItTools\Api\ImageKitApi;
@@ -20,6 +21,7 @@ use Plateformweb\ItTools\Config;
  * @method static CerfaApi cerfa()
  * @method static QrCodeApi qrCode()
  * @method static BookletApi booklet()
+ * @method static EventApi event()
  * @method static ImageKitApi imageKit()
  * @method static ToolsApi tools()
  * @method static Config config()

@@ -44,7 +44,7 @@ $client->pdf()->info($pdf);                                        // tableau, c
 $qr = $client->qrCode()->generate('https://example.com', format: 'png', size: 300);
 ```
 
-Groupes : `dev()`, `pdf()`, `cerfa()`, `qrCode()`, `booklet()`, `imageKit()`, `tools()`. Partout ou un fichier est attendu, un chemin (`string`) ou un `File` convient.
+Groupes : `dev()`, `pdf()`, `cerfa()`, `qrCode()`, `booklet()`, `event()`, `imageKit()`, `tools()`. Partout ou un fichier est attendu, un chemin (`string`) ou un `File` convient.
 
 Les outils developpeur renvoient la reponse decodee ; la valeur calculee est sous la cle `result`. Les traitements qui produisent un fichier renvoient un `ProcessedFile` (`hasDownload()`, `downloadUrl()`, `content()`, `save($chemin)`) : le lien est a usage unique, ne le consommer qu'une fois.
 

@@ -36,7 +36,7 @@ const done = await itTools.imageKit.waitUntilDone(job.jobId);
 const zip = await itTools.imageKit.download(done.download_url!);
 ```
 
-Groupes : `dev`, `pdf`, `cerfa`, `qrCode`, `booklet`, `imageKit`, `tools`. Les traitements qui produisent un fichier renvoient un `ProcessedFile` (`hasDownload`, `downloadUrl`, `content()`, `save(chemin)`) ; le lien est a usage unique.
+Groupes : `dev`, `pdf`, `cerfa`, `qrCode`, `booklet`, `event`, `imageKit`, `tools`. Les traitements qui produisent un fichier renvoient un `ProcessedFile` (`hasDownload`, `downloadUrl`, `content()`, `save(chemin)`) ; le lien est a usage unique.
 
 ## Options
 

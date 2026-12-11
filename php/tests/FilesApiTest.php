@@ -140,6 +140,37 @@ final class FilesApiTest extends TestCase
         self::assertSame('https://a.test/api/v1/tools/booklet/mon-slug/qrcode?format=svg', $this->transport->last()->url);
     }
 
+    public function testEventEncodesJsonFieldsAndFiles(): void
+    {
+        $this->client->event()->create(
+            'Salon',
+            '2027-01-10T09:00:00+01:00',
+            ['city' => 'Lyon', 'tags' => ['a', 'b'], 'schedule' => [['time' => '09:00', 'title' => 'Accueil']]],
+            coverImage: File::fromContents('png', 'c.png'),
+            photos: [File::fromContents('p1', 'p1.png'), File::fromContents('p2', 'p2.png')],
+        );
+
+        $request = $this->transport->last();
+        self::assertSame('https://a.test/api/v1/tools/event/create', $request->url);
+        self::assertSame('Salon', $request->fields['title']);
+        self::assertSame('Lyon', $request->fields['city']);
+        self::assertSame('["a","b"]', $request->fields['tags']);
+        self::assertSame('[{"time":"09:00","title":"Accueil"}]', $request->fields['schedule']);
+        self::assertContains('coverImage', array_keys($request->files));
+        self::assertNotEmpty(array_filter(array_keys($request->files), static fn ($k): bool => str_starts_with((string) $k, 'photos')));
+    }
+
+    public function testEventUpdateAndBinaryAssets(): void
+    {
+        $this->client->event()->update('mon-slug', ['title' => 'Nouveau']);
+        self::assertSame('https://a.test/api/v1/tools/event/mon-slug', $this->transport->last()->url);
+        self::assertSame('Nouveau', $this->transport->last()->fields['title']);
+
+        $this->transport->queue(new HttpResponse(200, [], 'IMG'));
+        self::assertSame('IMG', $this->client->event()->photo('mon-slug', 2));
+        self::assertSame('https://a.test/api/v1/tools/event/mon-slug/photos/2', $this->transport->last()->url);
+    }
+
     public function testImageKitJoinsListsAndPollsUntilDone(): void
     {
         $this->client->imageKit()->create(File::fromContents('img', 'a.png'), ['desktop', 'mobile'], ['webp'], watermarkOpacity: 0.5);

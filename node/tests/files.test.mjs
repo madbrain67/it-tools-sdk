@@ -118,6 +118,38 @@ test('booklet : le QR code passe le format en query string', async () => {
   assert.equal(fetch.calls[0].url, 'https://a.test/api/v1/tools/booklet/mon-slug/qrcode?format=png');
 });
 
+test('evenement : champs JSON encodes, fichiers et galerie joints', async () => {
+  const fetch = fakeFetch();
+  await make(fetch).event.create('Salon', '2027-01-10T09:00:00+01:00', {
+    city: 'Lyon',
+    tags: ['a', 'b'],
+    schedule: [{ time: '09:00', title: 'Accueil' }],
+    coverImage: { data: new Uint8Array([1]), filename: 'c.png' },
+    photos: [{ data: new Uint8Array([2]), filename: 'p1.png' }, { data: new Uint8Array([3]), filename: 'p2.png' }],
+  });
+
+  assert.equal(fetch.calls[0].url, 'https://a.test/api/v1/tools/event/create');
+  const entries = formEntries(fetch.calls[0]);
+  const names = entries.map((e) => e[0]);
+  assert.equal(names.filter((n) => n.startsWith('photos')).length, 2);
+  const form = formObject(fetch.calls[0]);
+  assert.equal(form.title, 'Salon');
+  assert.equal(form.tags, '["a","b"]');
+  assert.equal(form.schedule, '[{"time":"09:00","title":"Accueil"}]');
+  assert.equal(form.coverImage.filename, 'c.png');
+});
+
+test('evenement : mise a jour et photo binaire', async () => {
+  const fetch = fakeFetch(json({ ok: true }), bytes('IMG'));
+  const client = make(fetch);
+  await client.event.update('mon-slug', { title: 'Nouveau' });
+  assert.equal(fetch.calls[0].url, 'https://a.test/api/v1/tools/event/mon-slug');
+
+  const body = await client.event.photo('mon-slug', 2);
+  assert.equal(new TextDecoder().decode(body), 'IMG');
+  assert.equal(fetch.calls[1].url, 'https://a.test/api/v1/tools/event/mon-slug/photos/2');
+});
+
 test('kit d\'images : listes jointes, puis attente jusqu\'a done', async () => {
   const fetch = fakeFetch(json({ jobId: 12 }), json({ status: 'processing' }), json({ status: 'done', download_url: '/api/v1/tools/image-kit/download/k.zip/tok' }));
   const client = make(fetch);

@@ -1,4 +1,5 @@
 import { BookletApi } from './apis/booklet.js';
+import { EventApi } from './apis/event.js';
 import { CerfaApi } from './apis/cerfa.js';
 import { DevToolsApi } from './apis/dev.js';
 import { ImageKitApi } from './apis/imagekit.js';
@@ -22,6 +23,7 @@ export class ItTools {
   readonly cerfa: CerfaApi;
   readonly qrCode: QrCodeApi;
   readonly booklet: BookletApi;
+  readonly event: EventApi;
   readonly imageKit: ImageKitApi;
   readonly tools: ToolsApi;
   readonly baseUrl: string;
@@ -34,6 +36,7 @@ export class ItTools {
     this.cerfa = new CerfaApi(http);
     this.qrCode = new QrCodeApi(http);
     this.booklet = new BookletApi(http);
+    this.event = new EventApi(http);
     this.imageKit = new ImageKitApi(http);
     this.tools = new ToolsApi(http);
   }
@@ -45,6 +48,7 @@ export type { FileInput } from './files.js';
 export type { DevResponse, Json } from './apis/dev.js';
 export type { CerfaCatalogEntry, CerfaField } from './apis/cerfa.js';
 export type { BookletOptions } from './apis/booklet.js';
+export type { EventOptions, EventUpdateOptions } from './apis/event.js';
 export type { ImageKitStatus } from './apis/imagekit.js';
 export type { Currency } from './apis/tools.js';
 export {

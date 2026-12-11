@@ -45,7 +45,7 @@ final class InvoiceController
 }
 ```
 
-L'API complete (outils developpeur, PDF, CERFA, QR codes, booklets, kits d'images) est decrite dans le [README du SDK PHP](../php/README.md). Les exceptions `Plateformweb\ItTools\Exception\*` se capturent comme dans le reste du SDK.
+L'API complete (outils developpeur, PDF, CERFA, QR codes, booklets, evenements, kits d'images) est decrite dans le [README du SDK PHP](../php/README.md). Les exceptions `Plateformweb\ItTools\Exception\*` se capturent comme dans le reste du SDK.
 
 ## Commande de diagnostic
 

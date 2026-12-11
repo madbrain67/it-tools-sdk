@@ -1,6 +1,6 @@
 # IT-Tools SDK
 
-Clients officiels de l'API IT-Tools : outils PDF, formulaires CERFA, conversion de documents, QR codes, mini-sites booklet, kits d'images et outils developpeur (JSON, YAML, CSV, JWT, hash, UUID, dates, couleurs...).
+Clients officiels de l'API IT-Tools : outils PDF, formulaires CERFA, conversion de documents, QR codes, mini-sites booklet, pages evenement, kits d'images et outils developpeur (JSON, YAML, CSV, JWT, hash, UUID, dates, couleurs...).
 
 Un meme depot, un paquet par environnement. Chaque paquet est autonome et se publie sur son registre.
 

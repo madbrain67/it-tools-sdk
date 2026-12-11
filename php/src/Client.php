@@ -8,6 +8,7 @@ use JsonException;
 use Plateformweb\ItTools\Api\BookletApi;
 use Plateformweb\ItTools\Api\CerfaApi;
 use Plateformweb\ItTools\Api\DevToolsApi;
+use Plateformweb\ItTools\Api\EventApi;
 use Plateformweb\ItTools\Api\ImageKitApi;
 use Plateformweb\ItTools\Api\PdfApi;
 use Plateformweb\ItTools\Api\QrCodeApi;
@@ -21,7 +22,7 @@ use Plateformweb\ItTools\Transport\TransportInterface;
 
 final class Client
 {
-    public const VERSION = '1.2.0';
+    public const VERSION = '1.3.0';
 
     private readonly TransportInterface $transport;
 
@@ -30,6 +31,7 @@ final class Client
     private ?CerfaApi $cerfa = null;
     private ?QrCodeApi $qrCode = null;
     private ?BookletApi $booklet = null;
+    private ?EventApi $event = null;
     private ?ImageKitApi $imageKit = null;
     private ?ToolsApi $tools = null;
 
@@ -79,6 +81,11 @@ final class Client
     public function booklet(): BookletApi
     {
         return $this->booklet ??= new BookletApi($this);
+    }
+
+    public function event(): EventApi
+    {
+        return $this->event ??= new EventApi($this);
     }
 
     public function imageKit(): ImageKitApi

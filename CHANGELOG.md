@@ -2,6 +2,13 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [1.3.0] - 2026-12-11
+
+### Ajoute
+
+- Evenements : `event()` (PHP, Laravel, Symfony) et `event` (Node) : creation, mise a jour, lecture, couverture, logo, photos de la galerie et QR code (`/api/v1/tools/event/*`, cle API de compte requise).
+- Specification `openapi/external.json` regeneree avec les routes evenement.
+
 ## [1.2.0] - 2026-12-11
 
 ### Ajoute
