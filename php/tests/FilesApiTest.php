@@ -116,6 +116,17 @@ final class FilesApiTest extends TestCase
         self::assertSame('https://a.test/api/v1/cerfa/..%2Fx%3Fy/fields', $this->transport->last()->url);
     }
 
+    public function testCerfaFormAndMapUseTheirRoutes(): void
+    {
+        $this->client->cerfa()->form('15646-01');
+        self::assertSame('GET', $this->transport->last()->method);
+        self::assertSame('https://a.test/api/v1/cerfa/15646-01/form', $this->transport->last()->url);
+
+        $this->transport->queue(new HttpResponse(200, ['Content-Type' => 'application/pdf'], '%PDF-1.4 plan'));
+        self::assertSame('%PDF-1.4 plan', $this->client->cerfa()->map('15646*01'));
+        self::assertSame('https://a.test/api/v1/cerfa/15646%2A01/map', $this->transport->last()->url);
+    }
+
     public function testBookletEncodesSectionsAndFiles(): void
     {
         $this->client->booklet()->create(

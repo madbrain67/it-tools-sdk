@@ -34,6 +34,8 @@ it_tools_pdf_merge(['a.pdf', 'b.pdf'])->save('fusion.pdf');
 // PHP objet / Symfony / Laravel (ItTools::pdf()->merge(...))
 $client = Plateformweb\ItTools\Client::create('pk_...', 'sk_...');
 $client->cerfa()->generate('10103-14', ['f1' => 'Dupont'])->save('cerfa.pdf');
+$form = $client->cerfa()->form('15646-01');          // libelles, options, positions : de quoi construire un formulaire
+file_put_contents('plan.pdf', $client->cerfa()->map('15646-01')); // plan de reperage des cles
 ```
 
 ```ts

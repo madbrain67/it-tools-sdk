@@ -1,6 +1,6 @@
 {
   "name": "@plateformweb/it-tools",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "SDK JavaScript / TypeScript pour l'API IT-Tools : outils PDF, CERFA, conversion de documents, QR codes et outils developpeur. Sans dependance, base sur fetch.",
   "license": "MIT",
   "type": "module",

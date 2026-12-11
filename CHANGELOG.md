@@ -2,6 +2,19 @@
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [1.4.0] - 2026-12-11
+
+### Ajoute
+
+- CERFA : `form()` (description complete d'un formulaire pour construire une interface de saisie : libelles et niveau de confiance, types, options a envoyer pour les cases a cocher et boutons radio, contraintes, section, position de chaque champ) et `map()` (plan de reperage : le PDF officiel avec chaque champ encadre et etiquete par sa cle). Fonctions `it_tools_cerfa_form` et `it_tools_cerfa_map` (PHP) ; types `CerfaForm`, `CerfaFormField`, `CerfaFormOption`, `CerfaPosition`, `CerfaLabelConfidence` (Node).
+- Catalogue CERFA : champ `status` (`ready` ou `degraded`).
+- Specification `openapi/external.json` regeneree (71 routes).
+
+### Modifie
+
+- `fields()` renvoie les champs dans l'ordre de lecture, avec des libelles nettoyes (`altName`), leur `labelConfidence` (`verified`, `suggested` ou `unknown`), `hint`, `section` et `page`.
+- Un CERFA dont la preparation a echoue n'est plus propose par le catalogue.
+
 ## [1.3.0] - 2026-12-11
 
 ### Ajoute

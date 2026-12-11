@@ -29,6 +29,8 @@ const bytes = await (await itTools.pdf.compress('rapport.pdf', { level: 'high' }
 // CERFA
 const { available } = await itTools.cerfa.catalog();
 await (await itTools.cerfa.generate(available[0]!.cerfaId, { f1: 'Dupont' })).save('cerfa.pdf');
+const form = await itTools.cerfa.form('15646-01');       // libelles, options, positions : de quoi construire un formulaire
+const plan = await itTools.cerfa.map('15646-01');        // plan de reperage des cles (PDF, Uint8Array)
 
 // Kit d'images (asynchrone)
 const job = await itTools.imageKit.create('photo.jpg', { presets: ['desktop', 'mobile'], formats: ['webp'] });

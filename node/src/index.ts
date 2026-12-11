@@ -49,6 +49,13 @@ export type { DevResponse, Json } from './apis/dev.js';
 export type { CerfaCatalogEntry, CerfaField } from './apis/cerfa.js';
 export type { BookletOptions } from './apis/booklet.js';
 export type { EventOptions, EventUpdateOptions } from './apis/event.js';
+export type {
+  CerfaForm,
+  CerfaFormField,
+  CerfaFormOption,
+  CerfaLabelConfidence,
+  CerfaPosition,
+} from './apis/cerfa.js';
 export type { ImageKitStatus } from './apis/imagekit.js';
 export type { Currency } from './apis/tools.js';
 export {

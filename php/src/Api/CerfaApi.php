@@ -12,7 +12,8 @@ use Plateformweb\ItTools\Model\ProcessedFile;
 final class CerfaApi extends AbstractApi
 {
     /**
-     * Catalogue des CERFA disponibles, sous la cle `available` (`cerfaId`, `intitule`, `categories`).
+     * Catalogue des CERFA disponibles, sous la cle `available` (`cerfaId`, `intitule`, `categories`, `status`).
+     * `status` vaut `ready` (libelles et positions etablis) ou `degraded` (utilisable, libelles incomplets).
      *
      * @return array<array-key, mixed>
      */
@@ -22,13 +23,39 @@ final class CerfaApi extends AbstractApi
     }
 
     /**
-     * Champs AcroForm : `name` (cle a utiliser), `altName` (libelle), `type`, `options`.
+     * Champs dans l'ordre de lecture : `name` (cle a utiliser), `altName` (libelle a afficher), `type`, `options`,
+     * `labelConfidence` (`verified`, `suggested` ou `unknown`), `hint`, `section` et `page`.
      *
      * @return array<array-key, mixed>
      */
     public function fields(string $cerfaId): array
     {
         return $this->client->requestJson('GET', sprintf('/api/v1/cerfa/%s/fields', self::segment($cerfaId)));
+    }
+
+    /**
+     * Description complete du formulaire pour construire une interface de saisie : pour chaque champ `key` (a
+     * utiliser dans `data`), `type` (`text`, `checkbox`, `radio`, `choice`), `label` et `displayLabel`,
+     * `labelConfidence`, `hint`, `section`, `required`, `readOnly`, `multiline`, `maxLength`, `adminReserved`
+     * (a laisser vide), `options` (`value` a envoyer, `label`, `position`) et `position` (`page`, `x`, `y`,
+     * `width`, `height` en points PDF, origine en haut a gauche). Contient aussi `pages`, `coverage` et `hasMap`.
+     *
+     * @return array<array-key, mixed>
+     */
+    public function form(string $cerfaId): array
+    {
+        return $this->client->requestJson('GET', sprintf('/api/v1/cerfa/%s/form', self::segment($cerfaId)));
+    }
+
+    /**
+     * Plan de reperage : le PDF officiel sur lequel chaque champ est encadre et etiquete avec sa cle (`f12`).
+     * Leve une exception si le plan n'est pas disponible (`hasMap` vaut `false` dans `form()`).
+     *
+     * @return string PDF (binaire)
+     */
+    public function map(string $cerfaId): string
+    {
+        return $this->client->send('GET', sprintf('/api/v1/cerfa/%s/map', self::segment($cerfaId)))->body;
     }
 
     /**

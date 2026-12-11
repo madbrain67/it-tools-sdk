@@ -2,7 +2,7 @@ import { ApiError, ItToolsError, TransportError } from './errors.js';
 import { resolveFile, type FileInput } from './files.js';
 
 export const DEFAULT_BASE_URL = 'https://it-tools.plateformweb.com';
-export const VERSION = '1.3.0';
+export const VERSION = '1.4.0';
 
 export interface ItToolsOptions {
   /** Cle publique (pk_...). */

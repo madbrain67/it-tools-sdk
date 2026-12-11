@@ -99,6 +99,19 @@ test('cerfa : identifiant encode, data vide envoyee comme objet', async () => {
   assert.equal(fetch.calls[0].body, '{"data":{}}');
 });
 
+test('cerfa : form en JSON, map en binaire', async () => {
+  const fetch = fakeFetch(json({ success: true, cerfaId: '15646-01', fields: [] }), bytes('%PDF-1.4 plan'));
+  const client = make(fetch);
+
+  const form = await client.cerfa.form('15646-01');
+  assert.equal(form.cerfaId, '15646-01');
+  assert.equal(fetch.calls[0].url, 'https://a.test/api/v1/cerfa/15646-01/form');
+
+  const plan = await client.cerfa.map('15646*01');
+  assert.equal(new TextDecoder().decode(plan), '%PDF-1.4 plan');
+  assert.equal(fetch.calls[1].url, 'https://a.test/api/v1/cerfa/15646*01/map');
+});
+
 test('booklet : sections encodees en JSON et fichiers joints', async () => {
   const fetch = fakeFetch();
   await make(fetch).booklet.create('Titre', { sections: [{ title: 'A', text: 'é' }], logoImage: { data: new Uint8Array([1]), filename: 'l.png' }, qrLogoKey: 'github' });

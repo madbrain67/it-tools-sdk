@@ -279,6 +279,16 @@ if (!function_exists('it_tools_configure')) {
         return it_tools_client()->cerfa()->template($cerfaId);
     }
 
+    function it_tools_cerfa_form(string $cerfaId): array
+    {
+        return it_tools_client()->cerfa()->form($cerfaId);
+    }
+
+    function it_tools_cerfa_map(string $cerfaId): string
+    {
+        return it_tools_client()->cerfa()->map($cerfaId);
+    }
+
     function it_tools_cerfa_generate(string $cerfaId, array $data): ProcessedFile
     {
         return it_tools_client()->cerfa()->generate($cerfaId, $data);
